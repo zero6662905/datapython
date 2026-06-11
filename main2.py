@@ -1,20 +1,28 @@
+import seaborn as sns
 import matplotlib.pyplot as plt
-import numpy as np
 
-x = np.linspace(0, 10, 1000)
-y = np.sin(x) * np.cos(x)
+df = sns.load_dataset('tips')
 
-plt.figure(figsize=(12, 6))
+plt.figure(figsize=(8, 5))
 
-plt.plot(x, y, label='y = sin(x) * cos(x)')
+# Гістограма
+sns.histplot(
+    df['total_bill'],
+    bins=20,
+    stat='density',
+    color='brown',
+    alpha=0.7
+)
 
-plt.title('Лінійний графік функції y = sin(x) * cos(x)')
-plt.xlabel('x')
-plt.ylabel('y')
+# KDE
+sns.kdeplot(
+    df['total_bill'],
+    color='brown',
+    linewidth=3
+)
 
-plt.legend()
-plt.grid(True)
-
-plt.tight_layout()
+plt.title('Розподіл Суми Рахунку з Налаштуваннями Графіка')
+plt.xlabel('Сума Рахунку (USD)')
+plt.ylabel('Щільність Ймовірності')
 
 plt.show()
