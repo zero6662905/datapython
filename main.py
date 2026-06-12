@@ -1,21 +1,23 @@
-import seaborn as sns
-import matplotlib.pyplot as plt
+import pandas as pd
 
-df = sns.load_dataset('tips')
+df_a = pd.DataFrame({
+    'EmployeeID': [1, 2, 3],
+    'Name': ['Alice', 'Bob', 'Charlie'],
+    'Department': ['HR', 'Engineering', 'Marketing']
+})
 
-sns.displot(
-    data=df,
-    x='total_bill',
-    hue='smoker',
-    bins=20,
-    kde=True,
-    stat='density',
-    common_norm=False,
-    height=5,
-    aspect=1.5
+df_b = pd.DataFrame({
+    'EmployeeID': [4, 5],
+    'Name': ['David', 'Eva'],
+    'Department': ['Finance', 'IT']
+})
+
+df_a_reset = df_a.reset_index(drop=True)
+df_b_reset = df_b.reset_index(drop=True)
+
+result = pd.concat(
+    [df_a_reset, df_b_reset],
+    keys=['Group_A', 'Group_B']
 )
 
-plt.title('Розподіл Суми Рахунку за Категорією Курців')
-plt.xlabel('Сума Рахунку (USD)')
-plt.ylabel('Щільність Ймовірності')
-plt.show()
+print(result)

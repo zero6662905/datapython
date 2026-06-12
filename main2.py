@@ -1,28 +1,23 @@
-import seaborn as sns
-import matplotlib.pyplot as plt
+import pandas as pd
 
-df = sns.load_dataset('tips')
+orders_df = pd.DataFrame({
+    'OrderID': [1001, 1002, 1003, 1004],
+    'CustomerID': [1, 2, 1, 3],
+    'ProductID': [501, 502, 503, 504],
+    'Quantity': [2, 1, 5, 3]
+})
 
-plt.figure(figsize=(8, 5))
+customers_df = pd.DataFrame({
+    'CustomerID': [1, 2, 3, 4],
+    'CustomerName': ['Alice', 'Bob', 'Charlie', 'David']
+})
 
-# Гістограма
-sns.histplot(
-    df['total_bill'],
-    bins=20,
-    stat='density',
-    color='brown',
-    alpha=0.7
+merged_df = pd.merge(
+    orders_df,
+    customers_df,
+    on='CustomerID',
+    how='inner',
+    indicator=True
 )
 
-# KDE
-sns.kdeplot(
-    df['total_bill'],
-    color='brown',
-    linewidth=3
-)
-
-plt.title('Розподіл Суми Рахунку з Налаштуваннями Графіка')
-plt.xlabel('Сума Рахунку (USD)')
-plt.ylabel('Щільність Ймовірності')
-
-plt.show()
+print(merged_df)
