@@ -1,23 +1,18 @@
 import pandas as pd
 
-orders_df = pd.DataFrame({
-    'OrderID': [1001, 1002, 1003, 1004],
-    'CustomerID': [1, 2, 1, 3],
-    'ProductID': [501, 502, 503, 504],
-    'Quantity': [2, 1, 5, 3]
+timestamps_df = pd.DataFrame({
+    'TimestampID': [601, 602, 603, 604],
+    'UnixTimestamp': [1704067200, 1704153600, 1704240000, 1704326400]
 })
 
-customers_df = pd.DataFrame({
-    'CustomerID': [1, 2, 3, 4],
-    'CustomerName': ['Alice', 'Bob', 'Charlie', 'David']
-})
-
-merged_df = pd.merge(
-    orders_df,
-    customers_df,
-    on='CustomerID',
-    how='inner',
-    indicator=True
+timestamps_df['DateTime'] = pd.to_datetime(
+    timestamps_df['UnixTimestamp'],
+    unit='s'
 )
 
-print(merged_df)
+timestamps_df['Year'] = timestamps_df['DateTime'].dt.year
+timestamps_df['Month'] = timestamps_df['DateTime'].dt.month
+timestamps_df['Day'] = timestamps_df['DateTime'].dt.day
+timestamps_df['Hour'] = timestamps_df['DateTime'].dt.hour
+
+print(timestamps_df)

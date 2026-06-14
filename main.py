@@ -1,23 +1,25 @@
 import pandas as pd
 
-df_a = pd.DataFrame({
-    'EmployeeID': [1, 2, 3],
-    'Name': ['Alice', 'Bob', 'Charlie'],
-    'Department': ['HR', 'Engineering', 'Marketing']
-})
+data = {
+    'TransactionID': [501, 502, 503, 504, 505],
+    'TransactionDate': [
+        '2023-12-01',
+        '31/12/2023',
+        'December 15, 2023',
+        '2023/12/20',
+        '2023-13-01'
+    ]
+}
 
-df_b = pd.DataFrame({
-    'EmployeeID': [4, 5],
-    'Name': ['David', 'Eva'],
-    'Department': ['Finance', 'IT']
-})
+transactions_df = pd.DataFrame(data)
 
-df_a_reset = df_a.reset_index(drop=True)
-df_b_reset = df_b.reset_index(drop=True)
-
-result = pd.concat(
-    [df_a_reset, df_b_reset],
-    keys=['Group_A', 'Group_B']
+transactions_df['TransactionDate'] = pd.to_datetime(
+    transactions_df['TransactionDate'],
+    errors='coerce',
+    dayfirst=True
 )
 
-print(result)
+transactions_df['Year'] = transactions_df['TransactionDate'].dt.year
+transactions_df['Month'] = transactions_df['TransactionDate'].dt.month
+
+print(transactions_df)
