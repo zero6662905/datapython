@@ -1,25 +1,12 @@
 import pandas as pd
 
-data = {
-    'TransactionID': [501, 502, 503, 504, 505],
-    'TransactionDate': [
-        '2023-12-01',
-        '31/12/2023',
-        'December 15, 2023',
-        '2023/12/20',
-        '2023-13-01'
-    ]
-}
+total_sum = 0
+total_count = 0
 
-transactions_df = pd.DataFrame(data)
+for chunk in pd.read_csv("homework.csv", chunksize=10000):
+    total_sum += chunk["score"].sum()
+    total_count += chunk["score"].count()
 
-transactions_df['TransactionDate'] = pd.to_datetime(
-    transactions_df['TransactionDate'],
-    errors='coerce',
-    dayfirst=True
-)
+average_score = total_sum / total_count
 
-transactions_df['Year'] = transactions_df['TransactionDate'].dt.year
-transactions_df['Month'] = transactions_df['TransactionDate'].dt.month
-
-print(transactions_df)
+print("Середня оцінка:", average_score)
