@@ -1,12 +1,11 @@
 import pandas as pd
 
-total_sum = 0
-total_count = 0
+# Наприклад "text.csv"
+df = pd.read_csv("text.csv")
 
-for chunk in pd.read_csv("homework.csv", chunksize=10000):
-    total_sum += chunk["score"].sum()
-    total_count += chunk["score"].count()
+# Приклад: подвоюємо значення колонки "value"
+df["double_value"] = df["value"] * 2
 
-average_score = total_sum / total_count
+df.to_parquet("output.parquet", index=False)
 
-print("Середня оцінка:", average_score)
+print("ETL виконано успішно!")
